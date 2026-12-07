@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriManage Full-Stack — User & Dashboard Admin</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --accent: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --warn: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #f0fdf4;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    input, select, button {
+      padding: 8px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent);
+    }
+
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    button.btn-secondary {
+      background: #475569;
+    }
+
+    button.btn-warn {
+      background: var(--warn);
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    button.btn-del {
+      background: var(--danger);
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge {
+      background: #dcfce7;
+      color: #166534;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .feedback {
+      display: block;
+      margin-top: 6px;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    .pagination-bar {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 25px 15px;
+      min-height: 150px;
+    }
+
+    .state-box p {
+      margin: 10px 0;
+    }
+
+    .state-box small {
+      color: var(--muted);
+    }
+
+    .state-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .state-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .state-desc {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 4px solid #dcfce7;
+      border-top: 4px solid var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: agrimanage-spin 0.8s linear infinite;
+    }
+
+    @keyframes agrimanage-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .empty-state {
+      background: #f8fafc;
+    }
+
+    .error-state {
+      background: #fef2f2;
+    }
+
+    .error-state .state-title {
+      color: var(--danger);
+    }
+
+    .error-state .state-desc {
+      color: #991b1b;
+    }
+
+    button.btn-retry {
+      background: var(--danger);
+      margin-top: 10px;
+    }
+
+    button.btn-retry:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AgriManage — RESTful API Flask & MySQL</h1>
+    <nav aria-label="Menu Utama">
+      <button type="button" class="nav-btn active" data-target="view-user">Beranda (User)</button>
+      <button type="button" class="nav-btn" data-target="view-ppkl">Admin: PPKL (Lahan)</button>
+      <button type="button" class="nav-btn" data-target="view-analisis">Admin: Analisis Data (Tanaman)</button>
+      <button type="button" class="nav-btn" data-target="view-administrasi">Admin: Administrasi</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HALAMAN USER BIASA -->
+    <section id="view-user" class="view-section active">
+      <div class="card">
+        <h2>Katalog Data Publik AgriManage (Tampilan User)</h2>
+        <div class="row">
+          <select id="user-modul">
+            <option value="lahans">Modul PPKL (Data Lahan)</option>
+            <option value="tanamans">Modul Analisis Data (Data Tanaman)</option>
+            <option value="administrasi">Modul Administrasi (Pengelola)</option>
+          </select>
+          <input type="text" id="user-search" placeholder="Cari kata kunci..." style="flex: 1;" />
+          <button type="button" id="user-btn-search">Cari (GET)</button>
+          <button type="button" id="user-btn-reset" class="btn-secondary">Reset</button>
+        </div>
+
+        <table>
+          <thead id="user-thead"></thead>
+          <tbody id="user-tbody">
+            <tr><td colspan="4">Memuat data dari server Flask...</td></tr>
+          </tbody>
+        </table>
+
+        <div class="pagination-bar">
+          <span id="user-page-info">Halaman 1 dari 1 (Total: 0 item)</span>
+          <div class="row" style="margin: 0;">
+            <button type="button" id="user-btn-prev" disabled>&laquo; Sebelumnya</button>
+            <button type="button" id="user-btn-next" disabled>Berikutnya &raquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD ADMIN: PPKL (/api/v1/lahans) -->
+    <section id="view-ppkl" class="view-section">
+      <div class="card">
+        <h2>1. Tambah Data Lahan — Modul PPKL (POST)</h2>
+        <form id="form-ppkl" class="row">
+          <input type="text" id="ppkl-nama" placeholder="Nama Lahan (misal: Lahan Percobaan A1)" required />
+          <input type="text" id="ppkl-lokasi" placeholder="Lokasi (misal: Banyuwangi)" required />
+          <input type="number" id="ppkl-luas" step="any" placeholder="Luas Lahan (m2 / Ha)" required />
+          <button type="submit">Simpan Lahan</button>
+        </form>
+        <small id="feedback-ppkl" class="feedback"></small>
+      </div>
+
+      <div class="card">
+        <h2>2. Manajemen Data PPKL (Pagination & Search)</h2>
+        <div class="row">
+          <input type="text" id="search-ppkl" placeholder="Cari nama lahan atau lokasi..." style="flex: 1;" />
+          <button type="button" id="btn-search-ppkl">Cari</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Lahan</th>
+              <th>Lokasi</th>
+              <th>Luas / Keterangan</th>
+              <th>Aksi CRUD</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-ppkl"></tbody>
+        </table>
+
+        <div class="pagination-bar">
+          <span id="info-ppkl">Halaman 1 dari 1</span>
+          <div class="row" style="margin: 0;">
+            <button type="button" id="prev-ppkl" disabled>&laquo; Sebelumnya</button>
+            <button type="button" id="next-ppkl" disabled>Berikutnya &raquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DASHBOARD ADMIN: ANALISIS DATA (/api/v1/tanamans) -->
+    <section id="view-analisis" class="view-section">
+      <div class="card">
+        <h2>1. Input Data Tanaman & Status Pertumbuhan — Relasi 1:N (POST)</h2>
+        <form id="form-analisis" class="row">
+          <select id="analisis-lahan-id" required>
+            <option value="">-- Pilih Lahan (Relasi 1:N) --</option>
+          </select>
+          <input type="text" id="analisis-nama" placeholder="Nama Tanaman (misal: Cabai Rawit)" required />
+          <select id="analisis-status">
+            <option value="Sehat">Sehat</option>
+            <option value="Perlu Perawatan">Perlu Perawatan</option>
+            <option value="Siap Panen">Siap Panen</option>
+          </select>
+          <button type="submit">Simpan Tanaman</button>
+        </form>
+        <small id="feedback-analisis" class="feedback"></small>
+      </div>
+
+      <div class="card">
+        <h2>2. Tabel Analisis Data Tanaman</h2>
+        <div class="row">
+          <input type="text" id="search-analisis" placeholder="Cari nama tanaman atau status..." style="flex: 1;" />
+          <button type="button" id="btn-search-analisis">Cari</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ID Lahan (Relasi 1:N)</th>
+              <th>Nama Tanaman</th>
+              <th>Status Pertumbuhan</th>
+              <th>Aksi CRUD</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-analisis"></tbody>
+        </table>
+
+        <div class="pagination-bar">
+          <span id="info-analisis">Halaman 1 dari 1</span>
+          <div class="row" style="margin: 0;">
+            <button type="button" id="prev-analisis" disabled>&laquo; Sebelumnya</button>
+            <button type="button" id="next-analisis" disabled>Berikutnya &raquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DASHBOARD ADMIN: ADMINISTRASI (/api/v1/administrasi) -->
+    <section id="view-administrasi" class="view-section">
+      <div class="card">
+        <h2>1. Input Data Pengelola / Administrasi (POST)</h2>
+        <form id="form-adm" class="row">
+          <input type="text" id="adm-nama" placeholder="Nama Pengelola" required />
+          <input type="text" id="adm-kontak" placeholder="Nomor Kontak / HP" required />
+          <input type="text" id="adm-jabatan" placeholder="Jabatan / Keterangan" required />
+          <button type="submit">Simpan Administrasi</button>
+        </form>
+        <small id="feedback-adm" class="feedback"></small>
+      </div>
+
+      <div class="card">
+        <h2>2. Daftar Data Administrasi</h2>
+        <div class="row">
+          <input type="text" id="search-adm" placeholder="Cari nama pengelola..." style="flex: 1;" />
+          <button type="button" id="btn-search-adm">Cari</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Pengelola</th>
+              <th>Kontak</th>
+              <th>Keterangan</th>
+              <th>Aksi CRUD</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-adm"></tbody>
+        </table>
+
+        <div class="pagination-bar">
+          <span id="info-adm">Halaman 1 dari 1</span>
+          <div class="row" style="margin: 0;">
+            <button type="button" id="prev-adm" disabled>&laquo; Sebelumnya</button>
+            <button type="button" id="next-adm" disabled>Berikutnya &raquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
